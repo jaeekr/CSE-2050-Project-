@@ -121,6 +121,23 @@ class Store:
         quick_sort(self.products)
     def quick_select_product(self,k:int) -> 'Product | None' :
         return quick_select(self.products, k)
+
+#MILESTONE 5 UPDATES
+    def add_priority_order(self, order_id, priority):
+        '''Place an existing order in the priority queue as a rush order. Smaller numbers processed first'''
+        if priority not in (1, 2, 3):
+            return False
+        order = self.find_order(order_id)
+        if order is None:
+            return False
+        self._priority_queue.insert(order, priority)
+        return True
+
+    def process_priority_order(self):
+        '''Remove and return the highest-priority rush order. Returns None if there are no more rush orders.'''
+        if self._priority_queue.is_empty():
+            return None
+        return self._priority_queue.remove_min()
            
 
 
