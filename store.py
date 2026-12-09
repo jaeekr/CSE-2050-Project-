@@ -147,13 +147,22 @@ class Store:
             return False
 
 
+    def find_product_at_or_below_price(self, price):
 
+        value = self.price_bst.floor(price)
 
+        for product in self.products:
+            if product.get_price() == value:
+                return product
 
+        return None
 
+    def find_product_at_or_above_price(self, price):
 
+        value = self.price_bst.ceil(price)
 
+        for product in self.products:
+            if product.get_price() == value:
+                return product
 
-
-
-
+        return None   
