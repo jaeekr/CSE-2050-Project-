@@ -5,7 +5,7 @@ from order import Order
 from customer import Customer
 from product import Product
 from hash_mapping import HashMapping
-from BSTNode import BSTNode
+from bst import BSTNode
 
 
 from algorithms import (recursive_total_price, fewest_coins, bubble_sort, selection_sort, insertion_sort, binary_search, merge_sort, quick_sort, quick_select)
