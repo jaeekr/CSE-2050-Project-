@@ -6,6 +6,9 @@ from customer import Customer
 from product import Product
 from hash_mapping import HashMapping
 from bst import BSTNode
+from priority_queue import HeapPriorityQueue
+
+
 
 
 from algorithms import (recursive_total_price, fewest_coins, bubble_sort, selection_sort, insertion_sort, binary_search, merge_sort, quick_sort, quick_select)
@@ -19,7 +22,8 @@ class Store:
         self.processed_order = Stack()
         self.order_counter = 0
         self.product_lookup = HashMapping()
-        self.price_bst = BSTNode()
+        self.price_bst = None
+        self.priority_queue = HeapPriorityQueue()
 
 
     def find_product(self, product_id: str) -> 'Product | None':
