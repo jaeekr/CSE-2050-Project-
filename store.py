@@ -5,6 +5,8 @@ from order import Order
 from customer import Customer
 from product import Product
 from hash_mapping import HashMapping
+from BSTNode import BSTNode
+
 
 from algorithms import (recursive_total_price, fewest_coins, bubble_sort, selection_sort, insertion_sort, binary_search, merge_sort, quick_sort, quick_select)
 class Store:
@@ -17,15 +19,8 @@ class Store:
         self.processed_order = Stack()
         self.order_counter = 0
         self.product_lookup = HashMapping()
+        self.price_bst = BSTNode()
 
-
-
-    def add_product(self, product: 'Product') -> bool:
-        if self.find_product(product.id) is None:
-            self.products.append(product)
-            self.product_lookup.put(product.get_id(), product)
-            return True
-        return False
 
     def find_product(self, product_id: str) -> 'Product | None':
         if product_id not in self.product_lookup:
@@ -138,7 +133,22 @@ class Store:
         if self._priority_queue.is_empty():
             return None
         return self._priority_queue.remove_min()
-           
+
+
+    def add_product(self, product: 'Product') -> bool:
+            if self.find_product(product.id) is None:
+                self.products.append(product)
+                self.product_lookup.put(product.get_id(), product)
+                if self.price_bst is None:
+                    self.price_bst = BSTNode(product.get_price())
+                else:
+                    self.price_bst = self.price_bst.put(product.get_price())
+                return True
+            return False
+
+
+
+
 
 
 
