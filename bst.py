@@ -15,18 +15,31 @@ class BSTNode:
         raise  KeyError
         
     def put(self, key, value):
-        if self.key == key:
-            self.value = value
-        elif self.key > key:
-            if self.left: self.left = self.left.put(key,value)
-            else: self.left = BSTNode(key,value)
-        elif self.key < key:
-            if self.right: self.right = self.right.put(key,value)
-            else: self.right = BSTNode(key,value)
+
+        if key == self.key:
+            self.value.extend(value if isinstance(value, list) else [value])
+            return self                      
+
+        old_weight = self.weight
+        if key < self.key:
+            if self.left is not None:
+                self.left = self.left.put(key, value)
+            else:
+                self.left = BSTNode(key, list(value) if isinstance(value, list) else [value])
+        else:
+            if self.right is not None:
+                self.right = self.right.put(key, value)
+            else:
+                self.right = BSTNode(key, list(value) if isinstance(value, list) else [value])
+
         left_w, right_w = self.update_weight()
-        if (max(left_w,right_w)+1)/ (min(left_w, right_w)+1) >= 4:
-            if left_w > right_w: return self.rotate_right(self)
-            else: return self.rotate_left(self)
+        if self.weight == old_weight:       
+            return self
+
+        if (max(left_w, right_w) + 1) / (min(left_w, right_w) + 1) >= 4:
+            if left_w > right_w:
+                return self.rotate_right(None)
+            return self.rotate_left(None)
         return self
 
     def update_weight(self):
