@@ -129,14 +129,14 @@ class Store:
         order = self.find_order(order_id)
         if order is None:
             return False
-        self._priority_queue.insert(order, priority)
+        self.priority_queue.insert(order, priority)
         return True
 
     def process_priority_order(self):
         '''Remove and return the highest-priority rush order. Returns None if there are no more rush orders.'''
-        if self._priority_queue.is_empty():
+        if self.priority_queue.is_empty():
             return None
-        return self._priority_queue.remove_min()
+        return self.priority_queue.remove_min()
 
 
     def add_product(self, product: 'Product') -> bool:
@@ -144,29 +144,36 @@ class Store:
                 self.products.append(product)
                 self.product_lookup.put(product.get_id(), product)
                 if self.price_bst is None:
-                    self.price_bst = BSTNode(product.get_price())
+                    self.price_bst = BSTNode(product.get_price(), [product])
                 else:
-                    self.price_bst = self.price_bst.put(product.get_price())
+                    self.price_bst = self.price_bst.put(product.get_price(), product)
                 return True
             return False
-
-
+    
     def find_product_at_or_below_price(self, price):
+            if self.price_bst is None:
+                return None
 
-        value = self.price_bst.floor(price)
+            node = self.price_bst.floor(price)
+            if node is None:
+                return None
 
-        for product in self.products:
-            if product.get_price() == value:
-                return product
+            for product in self.products:
+                if product.get_price() == node.key:
+                    return product
 
-        return None
+            return None
 
     def find_product_at_or_above_price(self, price):
+            if self.price_bst is None:
+                return None
 
-        value = self.price_bst.ceil(price)
+            node = self.price_bst.ceil(price)
+            if node is None:
+                return None
 
-        for product in self.products:
-            if product.get_price() == value:
-                return product
+            for product in self.products:
+                if product.get_price() == node.key:
+                    return product
 
-        return None   
+            return None
