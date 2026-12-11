@@ -125,7 +125,8 @@ class TestPriority:
         pq = HeapPriorityQueue()
         assert len(pq) == 0
         assert pq.is_empty() is True
-        assert pq.remove_min() == IndexError
+        assert pq.find_min() == None
+        assert pq.remove_min() == None
 
     def test_insert_find_min_and_remove_min_priority_order():
         pq = HeapPriorityQueue()
@@ -166,6 +167,9 @@ class TestPriority:
         assert pq.remove_min() == "p1_third"
         assert pq.remove_min() == "p2_first"
         assert pq.remove_min() == "p2_second"
+
+if __name__ == "__main__":
+    unittest.main()
 
 if __name__ == "__main__":
     unittest.main()
