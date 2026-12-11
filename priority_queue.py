@@ -7,6 +7,8 @@ class PriorityEntry:
 
     def __lt__(self, other):
         '''Return True if this entry should be removed before the other. Counter determines which has been added first so they come out in inserted order if the priorities are equal'''
+        if type(other) is not PriorityEntry:
+            return TypeError
         if self.priority == other.priority:
             return self.counter < other.counter
         return self.priority < other.priority
@@ -20,13 +22,15 @@ class HeapPriorityQueue:
 
     def insert(self, item, priority):
         '''inserts an item as long as it has a valid priority number (between 1 and 3), then upheaps to restore heap order.'''
-        if priority > 3 or priority < 1:
+        if type(priority) == int and priority <= 3 and priority >= 1:
+            entry = PriorityEntry(item, priority)
+            self._entries.append(entry)
+            entry.counter = self._counter
+            self._counter += 1
+            self._upheap(len(self._entries) - 1)            
+        else:
             raise ValueError("Priority must be 1, 2, or 3.")
-        entry = PriorityEntry(item, priority)
-        self._entries.append(entry)
-        entry.counter = self._counter
-        self._counter += 1
-        self._upheap(len(self._entries) - 1)
+
 
     def find_min(self):
         '''return the highest priority item without removing it (remember highest priority is 1, then it goes 2, then it goes 3, so its index 0 for a min heap)'''
