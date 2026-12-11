@@ -129,7 +129,7 @@ class Store:
         if order is None:
             return False
         self.priority_queue.insert(order, priority)
-        self._rush_order_ids.add(order.id)
+        self._rush_order_ids.add(order_id)
         return True
 
     def process_priority_order(self):
