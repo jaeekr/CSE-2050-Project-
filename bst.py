@@ -109,6 +109,9 @@ class BSTNode:
         old.right = new.left
         new.left = old
 
+        old.update_weight()
+        new.update_weight()
+
         return new
     def rotate_right(self, parent):
 
@@ -123,5 +126,8 @@ class BSTNode:
 
         old.left = new.right
         new.right = old
+
+        old.update_weight()
+        new.update_weight()
         
         return new
