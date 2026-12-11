@@ -118,3 +118,53 @@ class TestBSTNode(unittest.TestCase):
         self.assertEqual(root.left.key, 20.0)
         self.assertEqual(root.right.key, 40.0)
         self.assertEqual(root.left.left.key, 10.0)
+
+class TestPriority:
+    def test_empty_queue():
+        pq = HeapPriorityQueue()
+        assert len(pq) == 0
+        assert pq.is_empty() is True
+        assert pq.remove_min() == IndexError
+
+    def test_insert_find_min_and_remove_min_priority_order():
+        pq = HeapPriorityQueue()
+        pq.insert("low", 3)
+        pq.insert("high", 1)
+        pq.insert("medium", 2)
+
+        assert pq.insert("incorrect", 5) == ValueError
+        assert pq.insert("incorrect", 0) == ValueError
+        assert pq.insert("incorrect", -2) == ValueError
+
+        assert len(pq) == 3
+        assert pq.is_empty() is False
+
+        assert pq.find_min() == "high"
+        assert len(pq) == 3
+        assert pq.remove_min() == "high"
+        assert len(pq) == 2
+        assert pq.remove_min() == "medium"
+        assert len(pq) == 1
+        assert pq.remove_min() == "low"
+        assert len(pq) == 0
+        assert pq.is_empty() is True
+    
+    def test_fifo_order_for_equal_priorities():
+        pq = HeapPriorityQueue()
+        pq.insert("p2_first", 2)
+        pq.insert("p1_first", 1)
+        pq.insert("p2_second", 2)
+        pq.insert("p1_second", 1)
+        pq.insert("p1_third", 1)
+        
+
+        assert pq.remove_min() == "p1_first"
+        assert pq.find_min() == "p1_second"
+        assert pq.remove_min() == "p1_second"
+        assert pq.find_min() == "p1_third"
+        assert pq.remove_min() == "p1_third"
+        assert pq.remove_min() == "p2_first"
+        assert pq.remove_min() == "p2_second"
+
+if __name__ == "__main__":
+    unittest.main()
