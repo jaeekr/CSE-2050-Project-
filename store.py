@@ -9,8 +9,6 @@ from bst import BSTNode
 from priority_queue import HeapPriorityQueue
 
 
-
-
 from algorithms import (recursive_total_price, fewest_coins, bubble_sort, selection_sort, insertion_sort, binary_search, merge_sort, quick_sort, quick_select)
 class Store:
     
@@ -24,6 +22,7 @@ class Store:
         self.product_lookup = HashMapping()
         self.price_bst = None
         self.priority_queue = HeapPriorityQueue()
+        self._rush_order_ids = set()
 
 
     def find_product(self, product_id: str) -> 'Product | None':
@@ -124,12 +123,13 @@ class Store:
 #MILESTONE 5 UPDATES
     def add_priority_order(self, order_id, priority):
         '''Place an existing order in the priority queue as a rush order. Smaller numbers processed first'''
-        if priority not in (1, 2, 3):
+        if type(priority) != int or priority not in (1, 2, 3):
             return False
         order = self.find_order(order_id)
         if order is None:
             return False
         self.priority_queue.insert(order, priority)
+        self._rush_order_ids.add(order.id)
         return True
 
     def process_priority_order(self):
