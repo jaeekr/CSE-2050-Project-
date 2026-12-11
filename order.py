@@ -40,7 +40,4 @@ class Order:
 
         for i in self.purchased_items:
             total += i.get_price()
-
-        return total
-
         return total
