@@ -35,13 +35,13 @@ class HeapPriorityQueue:
     def find_min(self):
         '''return the highest priority item without removing it (remember highest priority is 1, then it goes 2, then it goes 3, so its index 0 for a min heap)'''
         if self.is_empty():
-            raise IndexError("Priority queue is empty.")
+            return None
         return self._entries[0].item  
 
     def remove_min(self):
         '''removed highest priority item'''
         if self.is_empty():
-            raise IndexError("Priority queue is empty.")
+            return None
         L = self._entries
         item = L[0].item
         last = L.pop()
