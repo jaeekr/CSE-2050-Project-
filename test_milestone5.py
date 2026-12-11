@@ -13,6 +13,7 @@ from algorithms import (recursive_total_price, fewest_coins, bubble_sort, select
 from entry import Entry
 from hash_mapping import HashMapping
 from bst import BSTNode
+from priority_queue import HeapPriorityQueue
 
 class TestBSTNode(unittest.TestCase):
     def test_get(self):
