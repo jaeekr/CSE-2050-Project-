@@ -120,14 +120,20 @@ class Store:
     def quick_select_product(self,k:int) -> 'Product | None' :
         return quick_select(self.products, k)
 
-#MILESTONE 5 UPDATES
+    #milestone 5 updates
     def add_priority_order(self, order_id, priority):
         '''Place an existing order in the priority queue as a rush order. Smaller numbers processed first'''
         if type(priority) != int or priority not in (1, 2, 3):
             return False
         order = self.find_order(order_id)
-        if order is None:
+        if order is None or order_id in self._rush_order_ids:
             return False
+
+        for i in range(self.order_queue.size()):
+            current = self.order_queue.dequeue()
+            if current is not order:
+                self.order_queue.enqueue(current)
+        
         self.priority_queue.insert(order, priority)
         self._rush_order_ids.add(order_id)
         return True
