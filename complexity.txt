@@ -44,6 +44,6 @@ BSTNode.ceil O(n)
 BSTNode.remove O(n)
 BSTNode.rotate_left O(1)
 BSTNode.rotate_right O(1)
-HeapPriorityQueue.insert 
-HeapPriorityQueue.find_min
-HeapPriorityQueue.remove_min
+HeapPriorityQueue.insert O(logn)
+HeapPriorityQueue.find_min O(1)
+HeapPriorityQueue.remove_min O(logn)
