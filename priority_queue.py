@@ -8,7 +8,7 @@ class PriorityEntry:
     def __lt__(self, other):
         '''Return True if this entry should be removed before the other. Counter determines which has been added first so they come out in inserted order if the priorities are equal'''
         if type(other) is not PriorityEntry:
-            return TypeError
+            raise TypeError
         if self.priority == other.priority:
             return self.counter < other.counter
         return self.priority < other.priority
