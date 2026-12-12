@@ -168,6 +168,83 @@ class TestPriority:
         assert pq.remove_min() == "p2_first"
         assert pq.remove_min() == "p2_second"
 
+class TestStore(unittest.TestCase):
+
+    def test_price_floor_and_ceil(self):
+        store = Store()
+        p1 = Product("1", "Keyboard", 20.0)
+        p2 = Product("2", "Mouse", 30.0)
+        p3 = Product("3", "Monitor", 50.0)
+        store.add_product(p1)
+        store.add_product(p2)
+        store.add_product(p3)
+
+        self.assertIs(store.find_product_at_or_below_price(25.0), p1)
+        self.assertIs(store.find_product_at_or_above_price(25.0), p2)
+        self.assertIs(store.find_product_at_or_below_price(30.0), p2)
+        self.assertIs(store.find_product_at_or_above_price(30.0), p2)
+
+        self.assertIsNone(store.find_product_at_or_below_price(10.0))
+        self.assertIsNone(store.find_product_at_or_above_price(60.0))
+
+    def test_priority_order_processing(self):
+        store = Store()
+        c1 = Customer("C1", "John")
+        c2 = Customer("C2", "Mike")
+        c3 = Customer("C3", "Sam")
+        
+        for c in (c1, c2, c3):
+            store.add_customer(c)
+
+        c1.get_cart().add_product(Product("P1", "Keyboard", 20.0))
+        c2.get_cart().add_product(Product("P2", "Mouse", 30.0))
+        c3.get_cart().add_product(Product("P3", "Monitor", 50.0))
+
+        order1 = store.checkout("C1")
+        order2 = store.checkout("C2")
+        order3 = store.checkout("C3")
+
+        self.assertTrue(store.add_priority_order(order3.get_id(), 2))
+        self.assertTrue(store.add_priority_order(order2.get_id(), 1))
+
+        self.assertIs(store.process_priority_order(), order2)
+        self.assertIs(store.process_priority_order(), order3)
+        self.assertIsNone(store.process_priority_order())
+        self.assertIs(store.process_next_order(), order1)
+
+    def test_invalid_priority_and_order(self):
+        store = Store()
+        customer = Customer("C1", "John")
+        store.add_customer(customer)
+        customer.get_cart().add_product(Product("P1", "Keyboard", 20.0))
+        order = store.checkout("C1")
+
+        self.assertFalse(store.add_priority_order(order.get_id(), 0))
+        self.assertFalse(store.add_priority_order(order.get_id(), 4))
+        self.assertFalse(store.add_priority_order(order.get_id(), -1))
+        self.assertFalse(store.add_priority_order("O999", 1))
+
+        self.assertTrue(store.add_priority_order(order.get_id(), 1))
+        self.assertFalse(store.add_priority_order(order.get_id(), 1))
+
+    def test_milestone4_integration(self):
+        store = Store()
+        p1 = Product("3", "Monitor", 50.0)
+        p2 = Product("1", "Keyboard", 20.0)
+        p3 = Product("2", "Mouse", 30.0)
+        store.add_product(p1)
+        store.add_product(p2)
+        store.add_product(p3)
+
+        self.assertIs(store.find_product("1"), p2)
+        self.assertIsNone(store.find_product("99"))
+
+        store.quick_sort_products()
+        self.assertEqual([p.get_id() for p in store.products], ["1", "2", "3"])
+        self.assertEqual(store.quick_select_product(2).get_id(), "2")
+        self.assertIsNone(store.quick_select_product(4))
+
+    
 if __name__ == "__main__":
     unittest.main()
 
